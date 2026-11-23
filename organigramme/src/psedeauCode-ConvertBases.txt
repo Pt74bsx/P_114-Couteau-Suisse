@@ -1,8 +1,38 @@
-Switch --> Selon le choix --> Appelle la méthode avec options choisi 
-								     
-Switch de l'option choisi --> Demande la valeur --> Vérifie qu'il y a une valeur et quelle soit dans le bon format --> Calcule la valeur --> Affiche la valeur 
+ConvertirDecimalEnBinaire(
 
-Si une erreur dans la saisie --> demande à nouveau (boucle jusqu'à que ca soit valide)
+Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re demande  
 
-Une fois résultat afficher -> message qui dit d'appuyer sur une touche pour retourner au menu d'accueil --> Console.ReadKey(); --> Retour à l'accueil 
-								     
+-- oui --> Sors de la boucle 
+
+Divise le nombre par 2 et stock le reste dans un tableau recommence avec le resultat de la division jusqu a ce que le resultat soit 0
+quand le résultat est 0 ça parcoure le tableau à l'envers et affiche chaque chiffre
+)                                                           
+
+ConvertirBinaireEnDecimal(
+Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re demande  
+
+-- oui --> l'entrée est composée uniquement de 1 ou de 0 -- non --> Re demande 
+
+-- oui --> Sors de la boucle 
+
+Parcoure chaque chiffre avec un conteur qui commence à 1 et a chaque fois que ca passe à un chiffre ca fais compteur x 2 si le chiffre est 1 ca stock la valeur dans un tableau 
+quand il reste plus aucun chiffre ça additionne toutes les valeurs du tableau et affiche le résultat 
+)
+				
+ConvertirDecimalEnHexadecimal(
+
+Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re demande  
+ 
+-- oui --> Sors de la boucle 		
+Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re demande
+
+-- oui --> Sors de la boucle
+
+Divise le nombre par 16 et stock le reste dans un tableau --> si le reste est entre 10 et 15 ça remplace le chiffre par une lettre selon dictionnaire (A à F)
+recommence avec le resultat de la division jusqu'à ce que le résultat soit 0 quand le résultat est 0 ça parcoure le tableau à l'envers et affiche chaque chiffre ou lettre
+)
+ 
+
+
+
+		    
