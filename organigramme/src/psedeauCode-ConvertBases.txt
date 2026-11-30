@@ -5,7 +5,7 @@ Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re dem
 -- oui --> Sors de la boucle 
 
 Divise le nombre par 2 et stock le reste dans un tableau recommence avec le resultat de la division jusqu a ce que le resultat soit 0
-quand le résultat est 0 ça parcoure le tableau à l'envers et affiche chaque chiffre
+quand le résultat est 0 ça parcoure le tableau à l'envers et retourne chaque chiffre
 )                                                           
 
 ConvertirBinaireEnDecimal(
@@ -16,12 +16,46 @@ Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re dem
 -- oui --> Sors de la boucle 
 
 Parcoure chaque chiffre avec un conteur qui commence à 1 et a chaque fois que ca passe à un chiffre ca fais compteur x 2 si le chiffre est 1 ca stock la valeur dans un tableau 
-quand il reste plus aucun chiffre ça additionne toutes les valeurs du tableau et affiche le résultat 
+quand il reste plus aucun chiffre ça additionne toutes les valeurs du tableau et retourne le résultat 
+
+1001 0110 --> 150
+
+compteur 1 
+chiffre 0
+stock non 
+
+compteur 1 * 2 = 2
+chiffre 1
+stock 2
+
+compteur 2 * 2 = 4
+chiffre 1
+stock 4
+
+compteur 4 * 2 = 8
+chiffre 0
+stock non
+
+compteur 8 * 2 = 16
+chiffre 1
+stock 16
+
+compteur 16 * 2 = 32
+chiffre 0
+stock non
+
+compteur 32 * 2 = 64
+chiffre 0
+stock non
+
+compteur 64 * 2 = 128
+chiffre 1 
+stock 128
+
+128 + 16 + 4 + 2 = 150
 )
 				
 ConvertirDecimalEnHexadecimal(
-
-Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re demande  
  
 -- oui --> Sors de la boucle 		
 Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re demande
@@ -29,10 +63,9 @@ Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re dem
 -- oui --> Sors de la boucle
 
 Divise le nombre par 16 et stock le reste dans un tableau --> si le reste est entre 10 et 15 ça remplace le chiffre par une lettre selon dictionnaire (A à F)
-recommence avec le resultat de la division jusqu'à ce que le résultat soit 0 quand le résultat est 0 ça parcoure le tableau à l'envers et affiche chaque chiffre ou lettre
+recommence avec le resultat de la division jusqu'à ce que le résultat soit 0 quand le résultat est 0 ça parcoure le tableau à l'envers et retourne chaque chiffre ou lettre
 )
  
-
 
 
 		    

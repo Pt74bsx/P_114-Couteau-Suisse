@@ -30,6 +30,12 @@
 **                                                                           **
 ** Pourquoi coder l'information ?                                            **
 ** Pour représenter et transmettre des informations sous une autre forme     **
+**                                                                           **
+** Qu'est-ce qu'une base numérique (décimal, binaire, octal, hexadécimal) ?  **
+**                                                                           **
+**                                                                           **
+** Pourquoi représenter un nombre dans une autre base ?                      **
+**                                                                           **
 ******************************************************************************/
 
 namespace EasyPasswords_Augusto
@@ -54,6 +60,14 @@ namespace EasyPasswords_Augusto
             {'6', "-...."}, {'7', "--..."},
             {'8', "---.."}, {'9', "----."},
             {' ', "/"}
+        };
+
+        // ── Dictionnaire de correspondance 
+        static Dictionary<char, int> correspondance = new Dictionary<char, int>()
+        {
+            {'A', 10}, {'B', 11}, 
+            {'C', 12}, {'D', 13}, 
+            {'E', 14}, {'F', 15}
         };
 
         static void Main(string[] args)
@@ -82,7 +96,7 @@ namespace EasyPasswords_Augusto
                 Console.WriteLine("=== Couteau Suisse ===");
                 Console.WriteLine("1. Texte -> Morse");
                 Console.WriteLine("2. Morse -> Texte");
-                Console.WriteLine("3. (à venir)");
+                Console.WriteLine("3. Conversion de bases");
                 Console.WriteLine("4. (à venir)");
                 Console.WriteLine("0. Quitter");
 
@@ -126,11 +140,78 @@ namespace EasyPasswords_Augusto
                         ConvertMorseToText();
                         break;
 
-                    // ── A venir 
+                    // ── Conversion de base
                     case 3:
-                        Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.WriteLine("\n[Avertissement] Option disponnible prochainement\n");
-                        Console.ResetColor();
+                        int intConvertChoice = 0;
+
+                        Console.WriteLine("\n=== Conversion de bases ===");
+                        Console.WriteLine("1. Décimal -> Binaire");
+                        Console.WriteLine("2. Binaire -> Décimal");
+                        Console.WriteLine("3. Décimal -> Octal");
+                        Console.WriteLine("4. Octal -> Décimal");
+                        Console.WriteLine("5. Binaire -> Octal");
+                        Console.WriteLine("6. Octal -> Binaire");
+                        Console.WriteLine("7. Décimal -> Hexadécimal");
+                        Console.WriteLine("8. Hexadécimal -> Décimal");
+                        Console.WriteLine("0. Quitter");
+
+                        // ── Tant que l'entrée n'est pas valide, le choix est de nouveau demandé
+                        while (true)
+                        {
+                            Console.Write("\nVotre choix : ");
+                            string inputChoice = Console.ReadLine();
+
+                            bool isNumber = int.TryParse(inputChoice, out intConvertChoice);
+
+                            // Si c'est un nombre et que ce nombre est entre 0 et 4 (compris)
+                            if (isNumber && intConvertChoice >= 0 && intConvertChoice <= 8)
+                            {
+                                break;
+                            }
+                            else
+                            {
+                                Console.ForegroundColor = ConsoleColor.Red;
+                                Console.WriteLine("[ERREUR] Saissie invalide, séléctionnez un nombre entre 0 et 8\n");
+                                Console.ResetColor();
+                            }
+                        }
+
+                        switch (intConvertChoice)
+                        {
+                            case 0:
+                                Console.WriteLine("\nMerci d'avoir utilisé le Couteau Suisse !");
+                                isRun = false;
+                                break;
+
+                            case 1:
+                                string result = ConvertDecimalInBinary();
+                                Console.WriteLine("Résultat : " + result);
+
+                                Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                Console.ReadKey(true);
+                                break;
+
+                            case 2:
+                                break;
+
+                            case 3:
+                                break;
+
+                            case 4:
+                                break;
+
+                            case 5:
+                                break;
+
+                            case 6:
+                                break;
+
+                            case 7:
+                                break;
+
+                            case 8:
+                                break;
+                        }
                         break;
 
                     // ── A venir 
@@ -278,6 +359,62 @@ namespace EasyPasswords_Augusto
 
             Console.Write("\nAppuyez sur une touche pour retourner au menu ...\n\n");
             Console.ReadKey(true);
+        }
+
+        static string ConvertDecimalInBinary()
+        {
+            // Liste pour stocker les restes
+            List<int> listRest = new List<int>();
+
+            string strResult = "";
+
+            int intInputNumber = InputIsNumberType("décimal");
+
+            if (intInputNumber == 0)
+            {
+                listRest.Add(0);
+            }
+            else
+            {
+                while (intInputNumber > 0)
+                {
+                    int intRest = intInputNumber % 2;   
+                    listRest.Add(intRest);
+                    intInputNumber /= 2;    
+                }
+            }
+
+            for (int i = listRest.Count - 1; i >= 0; i--)
+            {
+                strResult = strResult + listRest[i];
+
+            }
+
+            return strResult;
+        }
+
+        static int InputIsNumberType(string strTypeNumber)
+        {
+            int intConvertNumber = 0;
+
+            while (true)
+            {
+                Console.Write("\nNombre " + strTypeNumber + " : ");
+                string inputNumber = Console.ReadLine();
+
+                if (int.TryParse(inputNumber, out intConvertNumber))
+                {
+                    break;
+                }
+                else
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("\n[ERREUR] L'entrée n'est pas un nombre " + strTypeNumber);
+                    Console.ResetColor();
+                }
+            }
+
+            return intConvertNumber;
         }
     }
 }
