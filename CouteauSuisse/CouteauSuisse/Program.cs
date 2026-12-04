@@ -184,14 +184,19 @@ namespace EasyPasswords_Augusto
                                 break;
 
                             case 1:
-                                string result = ConvertDecimalInBinary();
-                                Console.WriteLine("Résultat : " + result);
+                                string resultConvertDecimalInBinary = ConvertDecimalInBinary();
+                                Console.WriteLine("Résultat : " + resultConvertDecimalInBinary);
 
                                 Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
                                 Console.ReadKey(true);
                                 break;
 
                             case 2:
+                                //string resultConvertBinaryInDecimal = ConvertBinaryInDecimal();
+                                //Console.WriteLine("Résultat : " + resultConvertBinaryInDecimal);
+
+                                //Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                //Console.ReadKey(true);
                                 break;
 
                             case 3:
@@ -392,6 +397,11 @@ namespace EasyPasswords_Augusto
 
             return strResult;
         }
+
+        //static string ConvertBinaryInDecimal()
+        //{
+
+        //}
 
         static int InputIsNumberType(string strTypeNumber)
         {
