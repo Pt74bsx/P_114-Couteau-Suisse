@@ -192,11 +192,11 @@ namespace EasyPasswords_Augusto
                                 break;
 
                             case 2:
-                                //string resultConvertBinaryInDecimal = ConvertBinaryInDecimal();
-                                //Console.WriteLine("Résultat : " + resultConvertBinaryInDecimal);
+                                int resultConvertBinaryInDecimal = ConvertBinaryInDecimal();
+                                Console.WriteLine("Résultat : " + resultConvertBinaryInDecimal);
 
-                                //Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
-                                //Console.ReadKey(true);
+                                Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                Console.ReadKey(true);
                                 break;
 
                             case 3:
@@ -368,12 +368,10 @@ namespace EasyPasswords_Augusto
 
         static string ConvertDecimalInBinary()
         {
-            // Liste pour stocker les restes
             List<int> listRest = new List<int>();
-
             string strResult = "";
 
-            int intInputNumber = InputIsNumberType("décimal");
+            int intInputNumber = int.Parse(InputIsNumberType("décimal"));
 
             if (intInputNumber == 0)
             {
@@ -383,48 +381,107 @@ namespace EasyPasswords_Augusto
             {
                 while (intInputNumber > 0)
                 {
-                    int intRest = intInputNumber % 2;   
+                    int intRest = intInputNumber % 2;
                     listRest.Add(intRest);
-                    intInputNumber /= 2;    
+                    intInputNumber /= 2;
                 }
             }
 
             for (int i = listRest.Count - 1; i >= 0; i--)
             {
                 strResult = strResult + listRest[i];
-
             }
 
             return strResult;
         }
 
-        //static string ConvertBinaryInDecimal()
-        //{
+        static int ConvertBinaryInDecimal()
+        {
+            List<int> listRest = new List<int>();
+            string strInputNumber = InputIsNumberType("Binaire");
+            int intCompteur = 1;
 
-        //}
+            // Lire le nombre de droite à gauche.
+            for (int i = strInputNumber.Length - 1; i >= 0; i--)
+            {
+                if (strInputNumber[i] == '1')
+                {
+                    listRest.Add(intCompteur);
+                }
 
-        static int InputIsNumberType(string strTypeNumber)
+                intCompteur = intCompteur * 2;
+            }
+
+            int intResult = listRest.Sum();
+            return intResult;
+        }
+
+        public static int InverseChiffres(int nombre)
+        {
+            int resultat = 0;
+            while (nombre > 0)
+            {
+                resultat = resultat * 10 + nombre % 10;
+                nombre /= 10;
+            }
+            return resultat;
+        }
+
+        static string InputIsNumberType(string strTypeNumber)
         {
             int intConvertNumber = 0;
 
             while (true)
             {
                 Console.Write("\nNombre " + strTypeNumber + " : ");
-                string inputNumber = Console.ReadLine();
+                string inputNumber = Console.ReadLine() ?? "";
 
-                if (int.TryParse(inputNumber, out intConvertNumber))
+                if (strTypeNumber == "Binaire")
                 {
-                    break;
+                    inputNumber = inputNumber.Replace(" ", "");
                 }
-                else
+
+                if (!int.TryParse(inputNumber, out intConvertNumber))
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("\n[ERREUR] L'entrée n'est pas un nombre " + strTypeNumber);
+                    Console.WriteLine("\n[ERREUR] L'entrée doit être un nombre entier");
                     Console.ResetColor();
+                    continue;
                 }
-            }
 
-            return intConvertNumber;
+                if (strTypeNumber == "Binaire")
+                {
+                    bool isValide = true;
+
+                    foreach (char c in inputNumber)
+                    {
+                        if (c >= '0' && c <= '1')
+                        {
+                            continue;
+                        }
+
+                        isValide = false;
+                        break;
+                    }
+
+                    if (!isValide)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\n[ERREUR] L'entrée n'est pas un nombre binaire");
+                        Console.ResetColor();
+                        continue;
+                    }
+
+                    inputNumber = inputNumber.TrimStart('0');
+
+                    if (inputNumber == "")
+                    {
+                        return "0";
+                    }
+                }
+
+                return inputNumber;
+            }
         }
     }
 }

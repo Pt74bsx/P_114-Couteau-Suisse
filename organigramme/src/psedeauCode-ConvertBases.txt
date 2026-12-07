@@ -16,7 +16,7 @@ Boucle while --> l'entrée est composée uniquement de chiffre -- non --> Re dem
 -- oui --> Sors de la boucle 
 
 Parcoure chaque chiffre avec un conteur qui commence à 1 et a chaque fois que ca passe à un chiffre ca fais compteur x 2 si le chiffre est 1 ca stock la valeur dans un tableau 
-quand il reste plus aucun chiffre ça additionne toutes les valeurs du tableau et retourne le résultat 
+quand il reste plus aucun chiffre ça additionne toutes les valeurs du tableau et retourne le résultat (l'entrée utilisateur est lue à l'envers)
 
 1001 0110 --> 150
 
