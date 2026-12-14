@@ -200,9 +200,19 @@ namespace EasyPasswords_Augusto
                                 break;
 
                             case 3:
+                                string resultConvertDecimalInOctal = ConvertDecimalInOctal();
+                                Console.WriteLine("Résultat : " + resultConvertDecimalInOctal);
+
+                                Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                Console.ReadKey(true);
                                 break;
 
                             case 4:
+                                int resultConvertOctalInDecimal = ConvertOctalInDecimal();
+                                Console.WriteLine("Résultat : " + resultConvertOctalInDecimal);
+
+                                Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                Console.ReadKey(true);
                                 break;
 
                             case 5:
@@ -212,7 +222,7 @@ namespace EasyPasswords_Augusto
                                 break;
 
                             case 7:
-                                string resultConvertDecimalInHexadecimal = ConvertDecimalToHexadecimal();
+                                string resultConvertDecimalInHexadecimal = ConvertDecimalInHexadecimal();
                                 Console.WriteLine("Résultat : " + resultConvertDecimalInHexadecimal);
 
                                 Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
@@ -440,6 +450,29 @@ namespace EasyPasswords_Augusto
         }
 
         /// <summary>
+        /// Méthode qui permet de convertir 
+        /// une valeur octal en decimal
+        /// </summary>
+        /// <returns></returns>
+        static int ConvertOctalInDecimal()
+        {
+            List<int> listRest = new List<int>();
+            string strInputNumber = InputIsNumberType("Octal");
+            int intCompteur = 8;
+
+            // Lire le nombre de droite à gauche.
+            for (int i = strInputNumber.Length - 1; i >= 0; i--)
+            {
+                listRest.Add(intCompteur);
+
+                intCompteur = intCompteur * 2;
+            }
+
+            int intResult = listRest.Sum();
+            return intResult;
+        }
+
+        /// <summary>
         /// Méthode qui permet d'inverser 
         /// des chiffres 
         /// </summary>
@@ -521,10 +554,10 @@ namespace EasyPasswords_Augusto
 
         /// <summary>
         /// Méthode qui permet de convertir
-        /// une valeur decimal en hexadecimal 
+        /// une valeur decimal en octal
         /// </summary>
         /// <returns></returns>
-        static string ConvertDecimalToHexadecimal()
+        static string ConvertDecimalInOctal()
         {
             List<int> listRest = new List<int>();
             string strResult = "";
@@ -533,15 +566,58 @@ namespace EasyPasswords_Augusto
           
             while (intInputNumber > 0)
             {
-                int intRest = intInputNumber % 16;
+                int intRest = intInputNumber % 8;
                 listRest.Add(intRest);
-                intInputNumber /= 2;
+                intInputNumber /= 8;
             }
             
 
             for (int i = listRest.Count - 1; i >= 0; i--)
             {
                 strResult = strResult + listRest[i];
+            }
+
+            return strResult;
+        }
+
+        /// <summary>
+        /// Méthode qui permet de convertir 
+        /// une valeur decimal en hexadecimal
+        /// </summary>
+        /// <returns></returns>
+        static string ConvertDecimalInHexadecimal()
+        {
+            List<int> listRest = new List<int>();
+            string strResult = "";
+
+            int intInputNumber = int.Parse(InputIsNumberType("décimal"));
+
+            while (intInputNumber > 0)
+            {
+                int intRest = intInputNumber % 16;
+                listRest.Add(intRest);
+                intInputNumber /= 16;
+            }
+
+            for (int i = listRest.Count - 1; i >= 0; i--)
+            {
+                int reste = listRest[i];
+
+                if (reste < 10)
+                {
+                    strResult += reste;
+                }
+                else
+                {
+                    foreach (char lettre in correspondance.Keys)
+                    {
+                        if (correspondance[lettre] == reste)
+                        {
+                            strResult += lettre;
+                            break;
+                        }
+                    }
+                }
             }
 
             return strResult;
