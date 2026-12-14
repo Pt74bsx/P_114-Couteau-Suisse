@@ -234,6 +234,10 @@ namespace EasyPasswords_Augusto
             } 
         }
 
+        /// <summary>
+        /// Méthode qui permet de convertir 
+        /// du texte en morse
+        /// </summary>
         static void ConvertTextToMorse()
         {
             string strInputText = "";
@@ -290,6 +294,10 @@ namespace EasyPasswords_Augusto
             Console.ReadKey(true);
         }
 
+        /// <summary>
+        /// Méthode qui permet de convertir du 
+        /// morse en texte
+        /// </summary>
         static void ConvertMorseToText()
         {
             string strInputText = "";
@@ -371,6 +379,11 @@ namespace EasyPasswords_Augusto
             Console.ReadKey(true);
         }
 
+        /// <summary>
+        /// Méthode qui permet de convertir
+        /// une valeur decimal en binaire 
+        /// </summary>
+        /// <returns></returns>
         static string ConvertDecimalInBinary()
         {
             List<int> listRest = new List<int>();
@@ -400,6 +413,11 @@ namespace EasyPasswords_Augusto
             return strResult;
         }
 
+        /// <summary>
+        /// Méthode qui permet de convertir 
+        /// une valeur binaire en decimal
+        /// </summary>
+        /// <returns></returns>
         static int ConvertBinaryInDecimal()
         {
             List<int> listRest = new List<int>();
@@ -421,6 +439,12 @@ namespace EasyPasswords_Augusto
             return intResult;
         }
 
+        /// <summary>
+        /// Méthode qui permet d'inverser 
+        /// des chiffres 
+        /// </summary>
+        /// <param name="nombre"></param>
+        /// <returns></returns>
         public static int InverseChiffres(int nombre)
         {
             int resultat = 0;
@@ -432,6 +456,12 @@ namespace EasyPasswords_Augusto
             return resultat;
         }
 
+        /// <summary>
+        /// Méthode qui permet de vérifier 
+        /// si l'entrée est du bon type
+        /// </summary>
+        /// <param name="strTypeNumber"></param>
+        /// <returns></returns>
         static string InputIsNumberType(string strTypeNumber)
         {
             int intConvertNumber = 0;
@@ -489,6 +519,11 @@ namespace EasyPasswords_Augusto
             }
         }
 
+        /// <summary>
+        /// Méthode qui permet de convertir
+        /// une valeur decimal en hexadecimal 
+        /// </summary>
+        /// <returns></returns>
         static string ConvertDecimalToHexadecimal()
         {
             List<int> listRest = new List<int>();
