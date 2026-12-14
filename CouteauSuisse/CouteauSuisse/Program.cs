@@ -104,7 +104,7 @@ namespace EasyPasswords_Augusto
                 while (!isValide)
                 {
                     Console.Write("\nVotre choix : ");
-                    string inputChoice = Console.ReadLine();
+                    string inputChoice = Console.ReadLine() ?? "";
 
                     bool isNumber = int.TryParse(inputChoice, out intChoice);
 
@@ -159,7 +159,7 @@ namespace EasyPasswords_Augusto
                         while (true)
                         {
                             Console.Write("\nVotre choix : ");
-                            string inputChoice = Console.ReadLine();
+                            string inputChoice = Console.ReadLine() ?? "";
 
                             bool isNumber = int.TryParse(inputChoice, out intConvertChoice);
 
@@ -212,6 +212,11 @@ namespace EasyPasswords_Augusto
                                 break;
 
                             case 7:
+                                string resultConvertDecimalInHexadecimal = ConvertDecimalToHexadecimal();
+                                Console.WriteLine("Résultat : " + resultConvertDecimalInHexadecimal);
+
+                                Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                Console.ReadKey(true);
                                 break;
 
                             case 8:
@@ -240,7 +245,7 @@ namespace EasyPasswords_Augusto
             {
                 Console.WriteLine("\n=== Texte -> Morse ===");
                 Console.Write("Entrez un texte (lettres A-Z, chiffres) : ");
-                strInputText = Console.ReadLine();
+                strInputText = Console.ReadLine() ?? "";
 
                 // ── Si l'entrée est vide
                 if (String.IsNullOrWhiteSpace(strInputText))
@@ -296,7 +301,7 @@ namespace EasyPasswords_Augusto
             {
                 Console.WriteLine("\n=== Morse -> Texte ===");
                 Console.Write("Entrez du Morse : ");
-                strInputText = Console.ReadLine();
+                strInputText = Console.ReadLine() ?? "";
 
                 // ── Si l'entrée est vide
                 if (String.IsNullOrWhiteSpace(strInputText))
@@ -482,6 +487,29 @@ namespace EasyPasswords_Augusto
 
                 return inputNumber;
             }
+        }
+
+        static string ConvertDecimalToHexadecimal()
+        {
+            List<int> listRest = new List<int>();
+            string strResult = "";
+
+            int intInputNumber = int.Parse(InputIsNumberType("décimal"));
+          
+            while (intInputNumber > 0)
+            {
+                int intRest = intInputNumber % 16;
+                listRest.Add(intRest);
+                intInputNumber /= 2;
+            }
+            
+
+            for (int i = listRest.Count - 1; i >= 0; i--)
+            {
+                strResult = strResult + listRest[i];
+            }
+
+            return strResult;
         }
     }
 }
