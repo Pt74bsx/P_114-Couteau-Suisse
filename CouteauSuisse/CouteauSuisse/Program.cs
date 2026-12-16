@@ -219,6 +219,11 @@ namespace EasyPasswords_Augusto
                                 break;
 
                             case 6:
+                                string resultConvertOctalInBinary = ConvertOctalInBinary();
+                                Console.WriteLine("Résultat : " + resultConvertOctalInBinary);
+
+                                Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                Console.ReadKey(true);
                                 break;
 
                             case 7:
@@ -653,6 +658,58 @@ namespace EasyPasswords_Augusto
             }
 
             return strResult;
+        }
+
+        /// <summary>
+        /// Méthode qui permet de convertir 
+        /// une valeur octal en binaire
+        /// </summary>
+        /// <returns></returns>
+        static string ConvertOctalInBinary()
+        {
+            while (true)
+            {
+                Console.Write("\nNombre octal : ");
+                string strInputNumber = Console.ReadLine() ?? "";
+                string strResult = "";
+                bool isValide = strInputNumber != "";
+
+                foreach (char caractere in strInputNumber)
+                {
+                    if (caractere < '0' || caractere > '7')
+                    {
+                        isValide = false;
+                        break;
+                    }
+
+                    int intChiffre = caractere - '0';
+
+                    // Convertir chaque chiffre octal en trois bits.
+                    for (int intCompteur = 4; intCompteur > 0; intCompteur /= 2)
+                    {
+                        int intBit = (intChiffre / intCompteur) % 2;
+
+                        if (intBit != 0 || strResult != "")
+                        {
+                            strResult = strResult + intBit;
+                        }
+                    }
+                }
+
+                if (isValide)
+                {
+                    if (strResult == "")
+                    {
+                        return "0";
+                    }
+
+                    return strResult;
+                }
+
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("\n[ERREUR] L'entrée n'est pas un nombre octal");
+                Console.ResetColor();
+            }
         }
 
         /// <summary>
