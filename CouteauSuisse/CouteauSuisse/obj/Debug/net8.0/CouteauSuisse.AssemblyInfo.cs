@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CouteauSuisse")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+767bfe114c9edc78eff4aab0c5e26f6067bc1c38")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+15dcc159b830c2314da80568df16e4bcbd33460a")]
 [assembly: System.Reflection.AssemblyProductAttribute("CouteauSuisse")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CouteauSuisse")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

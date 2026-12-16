@@ -456,20 +456,47 @@ namespace EasyPasswords_Augusto
         /// <returns></returns>
         static int ConvertOctalInDecimal()
         {
-            List<int> listRest = new List<int>();
-            string strInputNumber = InputIsNumberType("Octal");
-            int intCompteur = 8;
-
-            // Lire le nombre de droite à gauche.
-            for (int i = strInputNumber.Length - 1; i >= 0; i--)
+            while (true)
             {
-                listRest.Add(intCompteur);
+                Console.Write("\nNombre octal : ");
+                string strInputNumber = Console.ReadLine() ?? "";
+                bool isValide = strInputNumber != "";
+                long lngCompteur = 1;
+                long lngResult = 0;
 
-                intCompteur = intCompteur * 2;
+                // Lie le nombre de droite à gauche
+                for (int i = strInputNumber.Length - 1; i >= 0; i--)
+                {
+                    if (strInputNumber[i] < '0' || strInputNumber[i] > '7')
+                    {
+                        isValide = false;
+                        break;
+                    }
+
+                    int intChiffre = strInputNumber[i] - '0';
+                    lngResult = lngResult + intChiffre * lngCompteur;
+
+                    if (lngResult > int.MaxValue)
+                    {
+                        isValide = false;
+                        break;
+                    }
+
+                    if (lngCompteur <= int.MaxValue)
+                    {
+                        lngCompteur = lngCompteur * 8;
+                    }
+                }
+
+                if (isValide)
+                {
+                    return (int)lngResult;
+                }
+
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("\n[ERREUR] L'entrée doit être un nombre octal");
+                Console.ResetColor();
             }
-
-            int intResult = listRest.Sum();
-            return intResult;
         }
 
         /// <summary>
