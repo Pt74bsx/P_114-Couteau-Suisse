@@ -230,6 +230,11 @@ namespace EasyPasswords_Augusto
                                 break;
 
                             case 8:
+                                int resultConvertHexadecimalInDecimal = ConvertHexadecimalInDecimal();
+                                Console.WriteLine("Résultat : " + resultConvertHexadecimalInDecimal);
+
+                                Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                Console.ReadKey(true);
                                 break;
                         }
                         break;
@@ -648,6 +653,70 @@ namespace EasyPasswords_Augusto
             }
 
             return strResult;
+        }
+
+        /// <summary>
+        /// Méthode qui permet de convertir 
+        /// une valeur hexadeciaml en decimal
+        /// </summary>
+        /// <returns></returns>
+        static int ConvertHexadecimalInDecimal()
+        {
+            while (true)
+            {
+                Console.Write("\nNombre hexadécimal : ");
+                string strInputNumber = Console.ReadLine() ?? "";
+                bool isValide = strInputNumber != "";
+                long lngCompteur = 1;
+                long lngResult = 0;
+
+                for (int i = strInputNumber.Length - 1; i >= 0; i--)
+                {
+                    char caractere = strInputNumber[i];
+                    int intChiffre = 0;
+
+                    if (caractere >= 'a' && caractere <= 'f')
+                    {
+                        caractere = (char)(caractere - 'a' + 'A');
+                    }
+
+                    if (caractere >= '0' && caractere <= '9')
+                    {
+                        intChiffre = caractere - '0';
+                    }
+                    else if (caractere >= 'A' && caractere <= 'F')
+                    {
+                        intChiffre = correspondance[caractere];
+                    }
+                    else
+                    {
+                        isValide = false;
+                        break;
+                    }
+
+                    lngResult = lngResult + intChiffre * lngCompteur;
+
+                    if (lngResult > int.MaxValue)
+                    {
+                        isValide = false;
+                        break;
+                    }
+
+                    if (lngCompteur <= int.MaxValue)
+                    {
+                        lngCompteur = lngCompteur * 16;
+                    }
+                }
+
+                if (isValide)
+                {
+                    return (int)lngResult;
+                }
+
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("\n[ERREUR] L'entrée doit être un nombre hexadécimal entre 0 et 7FFFFFFF");
+                Console.ResetColor();
+            }
         }
     }
 }
