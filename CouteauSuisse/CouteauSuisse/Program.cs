@@ -75,22 +75,25 @@ namespace EasyPasswords_Augusto
             {'E', 14}, {'F', 15}
         };
 
+        // ── Programme principal
         static void Main(string[] args)
         {
             // ── Paramètre de la console
-            Console.Title = "Couteau Suisse";
+            Console.Title = "Couteau Suisse";   // Titre de la fenêtre
 
-            // ── Déclaration des variables 
-            bool isRun = true;
+            // ── Déclaration des variables     
+            bool isRun = true;                  // Défini si le programme tourne
 
             // ── Programme
             while (isRun)
             {
                 // ── Déclaration des variables qui doivent se rénitialiser 
-                bool isValide = false;
-                int intChoice = -1;
+                bool isValide = false;          // Défini si l'entrée utilisateur est valide
+                int intChoice = -1;             // Choix de l'outil par défaut de l'utilisateur
+                int intConvertChoice = 0;       // Choix de la convertion par défaut de l'utilisateur
 
-                Console.Clear();
+                // ── Initialisation
+                Console.Clear();                // Nettoyage de la console
 
                 // ── Message d'accueil
                 Console.WriteLine("========== Bienvenue - Couteau Suisse ==========");
@@ -105,7 +108,7 @@ namespace EasyPasswords_Augusto
                 Console.WriteLine("4. (à venir)");
                 Console.WriteLine("0. Quitter");
 
-                // ── Tant que l'entrée n'est pas valide, le choix est de nouveau demandé
+                // ── Tant que l'entrée n'est pas valide, le choix est redemandé
                 while (!isValide)
                 {
                     Console.Write("\nVotre choix : ");
@@ -147,8 +150,7 @@ namespace EasyPasswords_Augusto
 
                     // ── Conversion de base
                     case 3:
-                        int intConvertChoice = 0;
-
+                        // ── Outils disponnible 
                         Console.WriteLine("\n=== Conversion de bases ===");
                         Console.WriteLine("1. Décimal -> Binaire");
                         Console.WriteLine("2. Binaire -> Décimal");
@@ -160,7 +162,7 @@ namespace EasyPasswords_Augusto
                         Console.WriteLine("8. Hexadécimal -> Décimal");
                         Console.WriteLine("0. Quitter");
 
-                        // ── Tant que l'entrée n'est pas valide, le choix est de nouveau demandé
+                        // ── Tant que l'entrée n'est pas valide, le choix est redemandé
                         while (true)
                         {
                             Console.Write("\nVotre choix : ");
@@ -168,7 +170,7 @@ namespace EasyPasswords_Augusto
 
                             bool isNumber = int.TryParse(inputChoice, out intConvertChoice);
 
-                            // Si c'est un nombre et que ce nombre est entre 0 et 4 (compris)
+                            // Si c'est un nombre et que ce nombre est entre 0 et 8 (compris)
                             if (isNumber && intConvertChoice >= 0 && intConvertChoice <= 8)
                             {
                                 break;
@@ -181,13 +183,16 @@ namespace EasyPasswords_Augusto
                             }
                         }
 
+                        // ── Redirection des choix
                         switch (intConvertChoice)
                         {
+                            // ── Quitter
                             case 0:
                                 Console.WriteLine("\nMerci d'avoir utilisé le Couteau Suisse !");
                                 isRun = false;
                                 break;
 
+                            // ── Décimal -> Binaire
                             case 1:
                                 string resultConvertDecimalInBinary = ConvertDecimalInBinary();
                                 Console.WriteLine("Résultat : " + resultConvertDecimalInBinary);
@@ -196,6 +201,7 @@ namespace EasyPasswords_Augusto
                                 Console.ReadKey(true);
                                 break;
 
+                            // ── Binaire -> Décimal
                             case 2:
                                 int resultConvertBinaryInDecimal = ConvertBinaryInDecimal();
                                 Console.WriteLine("Résultat : " + resultConvertBinaryInDecimal);
@@ -204,6 +210,7 @@ namespace EasyPasswords_Augusto
                                 Console.ReadKey(true);
                                 break;
 
+                            // ── Décimal -> Octal
                             case 3:
                                 string resultConvertDecimalInOctal = ConvertDecimalInOctal();
                                 Console.WriteLine("Résultat : " + resultConvertDecimalInOctal);
@@ -212,6 +219,7 @@ namespace EasyPasswords_Augusto
                                 Console.ReadKey(true);
                                 break;
 
+                            // ── Octal -> Décimal
                             case 4:
                                 int resultConvertOctalInDecimal = ConvertOctalInDecimal();
                                 Console.WriteLine("Résultat : " + resultConvertOctalInDecimal);
@@ -220,6 +228,7 @@ namespace EasyPasswords_Augusto
                                 Console.ReadKey(true);
                                 break;
 
+                            // ── Binaire -> Octal
                             case 5:
                                 string resultConvertBinaryInOctal = ConvertBinaryInOctal();
                                 Console.WriteLine("Résultat : " + resultConvertBinaryInOctal);
@@ -228,6 +237,7 @@ namespace EasyPasswords_Augusto
                                 Console.ReadKey(true);
                                 break;
 
+                            // ── Octal -> Binaire
                             case 6:
                                 string resultConvertOctalInBinary = ConvertOctalInBinary();
                                 Console.WriteLine("Résultat : " + resultConvertOctalInBinary);
@@ -236,6 +246,7 @@ namespace EasyPasswords_Augusto
                                 Console.ReadKey(true);
                                 break;
 
+                            // ── Décimal -> Hexadécimal
                             case 7:
                                 string resultConvertDecimalInHexadecimal = ConvertDecimalInHexadecimal();
                                 Console.WriteLine("Résultat : " + resultConvertDecimalInHexadecimal);
@@ -244,6 +255,7 @@ namespace EasyPasswords_Augusto
                                 Console.ReadKey(true);
                                 break;
 
+                            // ── Hexadécimal -> Décimal
                             case 8:
                                 int resultConvertHexadecimalInDecimal = ConvertHexadecimalInDecimal();
                                 Console.WriteLine("Résultat : " + resultConvertHexadecimalInDecimal);
