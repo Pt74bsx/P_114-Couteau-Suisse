@@ -32,10 +32,15 @@
 ** Pour représenter et transmettre des informations sous une autre forme     **
 **                                                                           **
 ** Qu'est-ce qu'une base numérique (décimal, binaire, octal, hexadécimal) ?  **
-**                                                                           **
-**                                                                           **
+** Une base numérique, c’est une façon d’écrire les nombres. Elle détermine  **               
+** quels chiffres ou symboles on peut utiliser  et ce que vaut chaque        **
+** chiffre ou symbole selon sa place dans le nombre                          **
+**                                                                           **                                                                    
 ** Pourquoi représenter un nombre dans une autre base ?                      **
-**                                                                           **
+** Ça dépend de ce qu’on veut en faire. Par exemple, les ordinateurs         **
+** utilisent le binaire, et l’hexadécimal permet d’écrire les mêmes nombres  **
+** en plus court. La valeur reste la même, c’est juste la façon de l’écrire  **
+** qui change.                                                               **
 ******************************************************************************/
 
 namespace EasyPasswords_Augusto
