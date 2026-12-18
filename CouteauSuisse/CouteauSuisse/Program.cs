@@ -216,6 +216,11 @@ namespace EasyPasswords_Augusto
                                 break;
 
                             case 5:
+                                string resultConvertBinaryInOctal = ConvertBinaryInOctal();
+                                Console.WriteLine("Résultat : " + resultConvertBinaryInOctal);
+
+                                Console.Write("\nAppuyez sur une touche pour retourner au menu ...");
+                                Console.ReadKey(true);
                                 break;
 
                             case 6:
@@ -684,7 +689,7 @@ namespace EasyPasswords_Augusto
 
                     int intChiffre = caractere - '0';
 
-                    // Convertir chaque chiffre octal en trois bits.
+                    // Convertir chaque chiffre octal en trois bits
                     for (int intCompteur = 4; intCompteur > 0; intCompteur /= 2)
                     {
                         int intBit = (intChiffre / intCompteur) % 2;
@@ -774,6 +779,50 @@ namespace EasyPasswords_Augusto
                 Console.WriteLine("\n[ERREUR] L'entrée doit être un nombre hexadécimal entre 0 et 7FFFFFFF");
                 Console.ResetColor();
             }
+        }
+
+        /// <summary>
+        /// Méthode qui permet de convertir
+        /// une valeur binaire en valeur octal
+        /// </summary>
+        /// <returns></returns>
+        static string ConvertBinaryInOctal()
+        {
+            List<int> listRestDecimal = new List<int>();
+            string strInputNumber = InputIsNumberType("Binaire");
+            int intCompteur = 1;
+
+            // Lire le nombre de droite à gauche.
+            for (int i = strInputNumber.Length - 1; i >= 0; i--)
+            {
+                if (strInputNumber[i] == '1')
+                {
+                    listRestDecimal.Add(intCompteur);
+                }
+
+                intCompteur = intCompteur * 2;
+            }
+
+            int intDecimalResult = listRestDecimal.Sum();
+
+
+            List<int> listRestOctal = new List<int>();
+            string strResult = "";
+
+            while (intDecimalResult > 0)
+            {
+                int intRest = intDecimalResult % 8;
+                listRestOctal.Add(intRest);
+                intDecimalResult /= 8;
+            }
+
+
+            for (int i = listRestOctal.Count - 1; i >= 0; i--)
+            {
+                strResult = strResult + listRestOctal[i];
+            }
+
+            return strResult;
         }
     }
 }
