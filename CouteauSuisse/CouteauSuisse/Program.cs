@@ -43,7 +43,7 @@
 ** qui change.                                                               **
 ******************************************************************************/
 
-namespace EasyPasswords_Augusto
+namespace CouteauSuisse
 {
     internal class Program
     {
