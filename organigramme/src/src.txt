@@ -1,1 +1,2 @@
 https://www.w3resource.com/csharp-exercises/for-loop/csharp-for-loop-exercise-53.php
+https://www.flowingdev.com/fr/learn/number-base
