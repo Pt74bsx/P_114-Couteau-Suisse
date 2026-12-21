@@ -532,86 +532,6 @@ namespace CouteauSuisse
         }
 
         /// <summary>
-        /// Méthode qui permet d'inverser 
-        /// des chiffres 
-        /// </summary>
-        /// <param name="nombre"></param>
-        /// <returns></returns>
-        public static int InverseChiffres(int nombre)
-        {
-            int resultat = 0;
-            while (nombre > 0)
-            {
-                resultat = resultat * 10 + nombre % 10;
-                nombre /= 10;
-            }
-            return resultat;
-        }
-
-        /// <summary>
-        /// Méthode qui permet de vérifier 
-        /// si l'entrée est du bon type
-        /// </summary>
-        /// <param name="strTypeNumber"></param>
-        /// <returns></returns>
-        static string InputIsNumberType(string strTypeNumber)
-        {
-            int intConvertNumber = 0;
-
-            while (true)
-            {
-                Console.Write("\nNombre " + strTypeNumber + " : ");
-                string inputNumber = Console.ReadLine() ?? "";
-
-                if (strTypeNumber == "Binaire")
-                {
-                    inputNumber = inputNumber.Replace(" ", "");
-                }
-
-                if (!int.TryParse(inputNumber, out intConvertNumber))
-                {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("\n[ERREUR] L'entrée doit être un nombre entier");
-                    Console.ResetColor();
-                    continue;
-                }
-
-                if (strTypeNumber == "Binaire")
-                {
-                    bool isValide = true;
-
-                    foreach (char c in inputNumber)
-                    {
-                        if (c >= '0' && c <= '1')
-                        {
-                            continue;
-                        }
-
-                        isValide = false;
-                        break;
-                    }
-
-                    if (!isValide)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("\n[ERREUR] L'entrée n'est pas un nombre binaire");
-                        Console.ResetColor();
-                        continue;
-                    }
-
-                    inputNumber = inputNumber.TrimStart('0');
-
-                    if (inputNumber == "")
-                    {
-                        return "0";
-                    }
-                }
-
-                return inputNumber;
-            }
-        }
-
-        /// <summary>
         /// Méthode qui permet de convertir
         /// une valeur decimal en octal
         /// </summary>
@@ -840,6 +760,101 @@ namespace CouteauSuisse
             }
 
             return strResult;
+        }
+
+        /// <summary>
+        /// Méthode qui permet d'inverser 
+        /// des chiffres 
+        /// </summary>
+        /// <param name="nombre"></param>
+        /// <returns></returns>
+        public static int InverseChiffres(int nombre)
+        {
+            int resultat = 0;
+            while (nombre > 0)
+            {
+                resultat = resultat * 10 + nombre % 10;
+                nombre /= 10;
+            }
+            return resultat;
+        }
+
+        /// <summary>
+        /// Méthode qui permet de vérifier 
+        /// si l'entrée est du bon type
+        /// </summary>
+        /// <param name="strTypeNumber"></param>
+        /// <returns></returns>
+        static string InputIsNumberType(string strTypeNumber)
+        {
+            int intConvertNumber = 0;
+
+            while (true)
+            {
+                Console.Write("\nNombre " + strTypeNumber + " : ");
+                string inputNumber = Console.ReadLine() ?? "";
+
+                if (strTypeNumber == "Binaire")
+                {
+                    inputNumber = inputNumber.Replace(" ", "");
+                }
+
+                if (!int.TryParse(inputNumber, out intConvertNumber))
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("\n[ERREUR] L'entrée doit être un nombre entier");
+                    Console.ResetColor();
+                    continue;
+                }
+
+                if (intConvertNumber < 0)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("\n[ERREUR] L'entrée doit être un nombre positif");
+                    Console.ResetColor();
+                    continue;
+                }
+
+                inputNumber = inputNumber.TrimStart('0');
+
+                if (inputNumber == "")
+                {
+                    return "0";
+                }
+
+                if (strTypeNumber == "Binaire")
+                {
+                    bool isValide = true;
+
+                    foreach (char c in inputNumber)
+                    {
+                        if (c >= '0' && c <= '1')
+                        {
+                            continue;
+                        }
+
+                        isValide = false;
+                        break;
+                    }
+
+                    if (!isValide)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("\n[ERREUR] L'entrée n'est pas un nombre binaire");
+                        Console.ResetColor();
+                        continue;
+                    }
+
+                    inputNumber = inputNumber.TrimStart('0');
+
+                    if (inputNumber == "")
+                    {
+                        return "0";
+                    }
+                }
+
+                return inputNumber;
+            }
         }
     }
 }
