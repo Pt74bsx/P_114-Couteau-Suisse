@@ -763,23 +763,6 @@ namespace CouteauSuisse
         }
 
         /// <summary>
-        /// Méthode qui permet d'inverser 
-        /// des chiffres 
-        /// </summary>
-        /// <param name="nombre"></param>
-        /// <returns></returns>
-        public static int InverseChiffres(int nombre)
-        {
-            int resultat = 0;
-            while (nombre > 0)
-            {
-                resultat = resultat * 10 + nombre % 10;
-                nombre /= 10;
-            }
-            return resultat;
-        }
-
-        /// <summary>
         /// Méthode qui permet de vérifier 
         /// si l'entrée est du bon type
         /// </summary>
@@ -794,11 +777,13 @@ namespace CouteauSuisse
                 Console.Write("\nNombre " + strTypeNumber + " : ");
                 string inputNumber = Console.ReadLine() ?? "";
 
+                // ── Enlève les espaces
                 if (strTypeNumber == "Binaire")
                 {
                     inputNumber = inputNumber.Replace(" ", "");
                 }
 
+                // ── Convertion en int pour vérifier que l'entrée est correct
                 if (!int.TryParse(inputNumber, out intConvertNumber))
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
@@ -807,6 +792,7 @@ namespace CouteauSuisse
                     continue;
                 }
 
+                // ── Gère les entrée inférieur à 0
                 if (intConvertNumber < 0)
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
@@ -815,6 +801,7 @@ namespace CouteauSuisse
                     continue;
                 }
 
+                // ── Gère les entrée vide
                 inputNumber = inputNumber.TrimStart('0');
 
                 if (inputNumber == "")
@@ -822,10 +809,12 @@ namespace CouteauSuisse
                     return "0";
                 }
 
+                // ── Vérification des types binaire
                 if (strTypeNumber == "Binaire")
                 {
                     bool isValide = true;
 
+                    // ── L'entrée est composée uniquement de 1 ou 0
                     foreach (char c in inputNumber)
                     {
                         if (c >= '0' && c <= '1')
@@ -837,6 +826,7 @@ namespace CouteauSuisse
                         break;
                     }
 
+                    // ── Message d'erreur si l'entrée n'est pas valide
                     if (!isValide)
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
@@ -845,6 +835,7 @@ namespace CouteauSuisse
                         continue;
                     }
 
+                    // ── Gère les entrées vide
                     inputNumber = inputNumber.TrimStart('0');
 
                     if (inputNumber == "")
