@@ -1,0 +1,3 @@
+cacher un message ()
+
+Retrouver un message ()
